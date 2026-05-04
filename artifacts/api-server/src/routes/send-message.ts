@@ -11,7 +11,7 @@ router.post("/send-message", async (req, res) => {
       return res.status(400).json({ error: "Missing fields" });
     }
 
-    const token = process.env[`TOKEN_${client_id}`];
+    const token = process.env[`TOKEN_${String(client_id).toUpperCase()}`];
     const phoneId = process.env.PHONE_NUMBER_ID;
 
     if (!token) {
