@@ -5,10 +5,10 @@ const router: IRouter = Router();
 
 router.post("/send-message", async (req, res) => {
   try {
-    console.log("Headers:", JSON.stringify(req.headers));
-    console.log("Body raw:", JSON.stringify(req.body));
     const body = req.body ?? {};
-    const { client_id, to, message } = body;
+    const client_id = body.client_id ?? req.headers["client_id"];
+    const to = body.to ?? req.headers["to"];
+    const message = body.message ?? req.headers["message"];
 
     if (!client_id || !to || !message) {
       return res.status(400).json({
