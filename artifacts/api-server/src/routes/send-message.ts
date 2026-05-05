@@ -5,13 +5,7 @@ const router: IRouter = Router();
 
 router.post("/send-message", async (req, res) => {
   try {
-    let body = req.body;
-    if (typeof body === "string") {
-      try { body = JSON.parse(body); } catch { body = {}; }
-    }
-    if (!body || typeof body !== "object") {
-      return res.status(400).json({ error: "Invalid or missing JSON body" });
-    }
+    const body = req.body ?? {};
     const { client_id, to, message } = body;
 
     if (!client_id || !to || !message) {

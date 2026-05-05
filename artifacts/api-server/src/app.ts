@@ -28,7 +28,6 @@ app.use(
 app.use(cors());
 app.use(express.json({ type: "*/*" }));
 app.use(express.urlencoded({ extended: true }));
-app.use(express.text({ type: "*/*" }));
 
 app.get("/", (_req, res) => {
   res.send("Server running");
