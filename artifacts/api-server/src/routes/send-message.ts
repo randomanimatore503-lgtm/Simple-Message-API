@@ -9,7 +9,10 @@ router.post("/send-message", async (req, res) => {
     const { client_id, to, message } = body;
 
     if (!client_id || !to || !message) {
-      return res.status(400).json({ error: "Missing fields" });
+      return res.status(400).json({
+        error: "Missing fields",
+        received: { client_id, to, message },
+      });
     }
 
     const token = process.env[`TOKEN_${String(client_id).toUpperCase()}`];
