@@ -5,6 +5,8 @@ const router: IRouter = Router();
 
 router.post("/send-message", async (req, res) => {
   try {
+    console.log("Headers:", JSON.stringify(req.headers));
+    console.log("Body raw:", JSON.stringify(req.body));
     const body = req.body ?? {};
     const { client_id, to, message } = body;
 
