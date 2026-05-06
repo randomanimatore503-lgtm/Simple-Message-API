@@ -18,7 +18,7 @@ router.post("/send-message", async (req, res) => {
     }
 
     const token = process.env[`TOKEN_${String(client_id).toUpperCase()}`];
-    const phoneId = process.env.PHONE_NUMBER_ID;
+    const phoneId = body.PhoneNumberID ?? req.headers["phonenumberid"] ?? process.env.PHONE_NUMBER_ID;
 
     if (!token) {
       return res.status(400).json({ error: "Invalid client_id" });
